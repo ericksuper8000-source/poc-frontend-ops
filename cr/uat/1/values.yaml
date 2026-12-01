@@ -1,29 +1,24 @@
 # Valores del frontend para el chart central poc-central/charts/micro.
 name: poc-frontend
-image: ghcr.io/ericksuper8000-source/poc-frontend:v1
+image: ghcr.io/ericksuper8000-source/poc-frontend@sha256:67502a2ad7f54d465938dec92dec9fd13ed0aee5f8c0aac0c9bcabfa330df288
 replicaCount: 2
 containerPort: 8080
 containerName: nginx
-
 service:
   port: 80
-
 env: []
 envFromSecrets: []
-
 probes:
   path:
     startup: /health
     readiness: /health
     liveness: /health
-
 resources:
   requests:
     cpu: 25m
     memory: 32Mi
   limits:
     memory: 64Mi
-
 # nginx-unprivileged corre como UID/GID 101.
 # No se puede usar readOnlyRootFilesystem: nginx necesita /tmp y /var/cache/nginx.
 securityContext:
@@ -32,20 +27,18 @@ securityContext:
   runAsGroup: 101
   allowPrivilegeEscalation: false
   readOnlyRootFilesystem: false
-
 hpa:
   enabled: false
   min: 2
   max: 4
   cpu: 70
-
 pdb:
   enabled: true
   minAvailable: 1
-
 ingress:
   enabled: true
   className: webapprouting.kubernetes.azure.com
   host: poc.local
   path: /
   pathType: Prefix
+appVersion: uat1-2-1c50c2a8
