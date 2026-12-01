@@ -1,0 +1,5 @@
+# Metadatos para el ApplicationSet de ArgoCD (Objetivo 8).
+name: poc-frontend-uat1       # nombre único de la Application
+namespace: poc                # namespace destino
+project: poc                  # AppProject de ArgoCD
+server: https://kubernetes.default.svc
