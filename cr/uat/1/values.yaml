@@ -1,6 +1,6 @@
 # Valores del frontend para el chart central poc-central/charts/micro.
 name: poc-frontend
-image: ghcr.io/ericksuper8000-source/poc-frontend@sha256:67502a2ad7f54d465938dec92dec9fd13ed0aee5f8c0aac0c9bcabfa330df288
+image: ghcr.io/ericksuper8000-source/poc-frontend@sha256:c89a47dc6a8d00de366094929cc39dd84bee33963ce6d0ddd2b3d4dfcc06e251
 replicaCount: 2
 containerPort: 8080
 containerName: nginx
@@ -41,4 +41,4 @@ ingress:
   host: poc.local
   path: /
   pathType: Prefix
-appVersion: uat1-2-1c50c2a8
+appVersion: uat1-3-5f6411ae
